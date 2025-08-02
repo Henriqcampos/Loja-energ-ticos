@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Finalizar Compra - Berserker Energy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background-color: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .produto-img {
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 2px solid #ff0000;
+        }
+
+        h1 {
+            color: #ff0000;
+            margin-bottom: 20px;
+        }
+
+        .descricao {
+            margin-bottom: 20px;
+        }
+
+        .preco {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #0f0;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            padding: 10px;
+            margin-top: 5px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            background-color: #ff0000;
+            color: black;
+            padding: 12px 30px;
+            font-weight: bold;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #b30000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="nome-produto">Produto</h1>
+        <img id="imagem-produto" src="" alt="Produto" class="produto-img">
+        <p class="descricao" id="descricao-produto"></p>
+        <p class="preco">Preço: R$ 10,00</p>
+
+        <form id="form-compra">
+            <label for="nome">Nome completo:</label>
+            <input type="text" id="nome" required>
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" required>
+
+            <label for="pagamento">Forma de pagamento:</label>
+            <select id="pagamento" required>
+                <option value="">Selecione</option>
+                <option value="pix">PIX</option>
+                <option value="boleto">Boleto</option>
+                <option value="cartao">Cartão de Crédito</option>
+            </select>
+
+            <button type="submit">Finalizar Compra</button>
+        </form>
+    </div>
+
+    <script>
+        // Função para obter parâmetros da URL
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Preencher conteúdo com os dados do produto
+        document.addEventListener("DOMContentLoaded", () => {
+            const nome = getQueryParam("nome");
+            const descricao = getQueryParam("desc");
+            const imagem = getQueryParam("img");
+
+            document.getElementById("nome-produto").textContent = nome || "Produto";
+            document.getElementById("descricao-produto").textContent = descricao || "";
+            document.getElementById("imagem-produto").src = imagem || "";
+            document.getElementById("imagem-produto").alt = nome || "";
+        });
+
+        // Interceptar o envio do formulário e redirecionar após confirmação
+        document.getElementById("form-compra").addEventListener("submit", function (event) {
+            event.preventDefault(); // Impede envio padrão
+            alert("Compra realizada com sucesso!");
+            window.location.href = "index.html"; // Redireciona para a página inicial
+        });
+    </script>
+</body>
+</html>

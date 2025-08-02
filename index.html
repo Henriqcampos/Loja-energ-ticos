@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berserker Energy - Loja Oficial</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: white;
+            line-height: 2.0;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #000;
+            border-bottom: 2px solid #ff0000;
+        }
+
+        header .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        header .logo img {
+            width: 200px;
+            height: auto;
+        }
+
+        header nav ul {
+            list-style-type: none;
+        }
+
+        header nav ul li {
+            display: inline-block;
+            margin-left: 20px;
+        }
+
+        header nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .banner-carousel {
+            position: relative;
+            height: 80vh;
+            overflow: hidden;
+            background-color: #121212;
+        }
+
+        .banner-carousel .slides {
+            height: 100%;
+            position: relative;
+        }
+
+        .banner-carousel .slide {
+            position: absolute;
+            top: 0;
+            left: 100%;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: all 0.5s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 0;
+        }
+
+        .banner-carousel .slide.active {
+            left: 0;
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .banner-carousel .slide .text {
+            max-width: 700px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .banner-carousel .slide h1 {
+            font-size: 3em;
+            color: #ff0000;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px #000;
+        }
+
+        .banner-carousel .slide p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 6px #000;
+        }
+
+        .banner-carousel .cta {
+            background-color: #ff0000;
+            color: #000;
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s;
+        }
+
+        .banner-carousel .cta:hover {
+            background-color: #b30000;
+            transform: scale(1.05);
+        }
+
+        .banner-carousel button.prev,
+        .banner-carousel button.next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 0, 0, 0.7);
+            border: none;
+            color: #000;
+            font-size: 2.5em;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 50%;
+            user-select: none;
+            transition: background-color 0.3s ease;
+            z-index: 10;
+        }
+
+        .banner-carousel button.prev:hover,
+        .banner-carousel button.next:hover {
+            background-color: #b30000;
+        }
+
+        .banner-carousel button.prev {
+            left: 20px;
+        }
+
+        .banner-carousel button.next {
+            right: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #000;
+            color: #fff;
+            border-top: 2px solid #ff0000;
+        }
+
+        .produtos {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: #1a1a1a;
+        }
+
+        .produtos h2 {
+            font-size: 2.5em;
+            color: #ff0000;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .produtos-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .produto {
+            background-color: #000;
+            border: 1px solid #ff0000;
+            border-radius: 10px;
+            padding: 20px;
+            width: 260px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .produto:hover {
+            transform: translateY(-5px);
+        }
+
+        .produto img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .produto h3 {
+            color: #ff0000;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .produto p {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .botao-comprar {
+            display: inline-block;
+            background-color: #ff0000;
+            color: #000;
+            padding: 10px 20px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .botao-comprar:hover {
+            background-color: #b30000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="logo3.png" alt="logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="cadastro.html">Cadastrar</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="banner-carousel">
+        <div class="slides">
+            <div class="slide active" style="background-image: url('banner.png');"></div>
+            <div class="slide" style="background-image: url('banner2.png');"></div>
+            <div class="slide" style="background-image: url('banner3.jpg');"></div>
+        </div>
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section class="produtos" id="produtos">
+        <h2>Nossos Sabores</h2>
+        <div class="produtos-container">
+            <div class="produto">
+                <img src="ene1.png" alt="Sabor 1">
+                <h3>Berserker Cola</h3>
+                <p>Sabor intenso com taurina e cola máxima.</p>
+                <a href="compra.html?produto=cola&nome=Berserker%20Cola&desc=Sabor%20intenso%20com%20taurina%20e%20cola%20máxima.&img=ene1.png" class="botao-comprar">Comprar</a>
+            </div>
+            <div class="produto">
+                <img src="ene2.png" alt="Sabor 2">
+                <h3>Berserker Strawberry</h3>
+                <p>Explosão cítrica para máxima performance.</p>
+                <a href="compra.html?produto=strawberry&nome=Berserker%20Strawberry&desc=Explosão%20cítrica%20para%20máxima%20performance.&img=ene2.png" class="botao-comprar">Comprar</a>
+            </div>
+            <div class="produto">
+                <img src="ene3.png" alt="Sabor 3">
+                <h3>Berserker Blueberry</h3>
+                <p>Blueberry, Refrescância frutada com efeito prolongado.</p>
+                <a href="compra.html?produto=blueberry&nome=Berserker%20Blueberry&desc=Refrescância%20frutada%20com%20efeito%20prolongado.&img=ene3.png" class="botao-comprar">Comprar</a>
+            </div>
+            <div class="produto">
+                <img src="ene4.png" alt="Sabor 4">
+                <h3>Berserker Vanilla Ice</h3>
+                <p>Refrescância ice, adocicado e energia para eficiência muscular.</p>
+                <a href="compra.html?produto=vanilla&nome=Berserker%20Vanilla%20Ice&desc=Refrescância%20ice,%20adocicado%20e%20energia%20para%20eficiência%20muscular.&img=ene4.png" class="botao-comprar">Comprar</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Berserker Energy | Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const slides = document.querySelectorAll('.banner-carousel .slide');
+            const prevBtn = document.querySelector('.banner-carousel .prev');
+            const nextBtn = document.querySelector('.banner-carousel .next');
+            let currentIndex = 0;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+            }
+
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                showSlide(currentIndex);
+            });
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % slides.length;
+                showSlide(currentIndex);
+            });
+
+            showSlide(currentIndex);
+        });
+    </script>
+</body>
+</html>
